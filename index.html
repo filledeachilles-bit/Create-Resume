@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume UI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 40px;
+        }
+        .resume-container {
+            max-width: 650px;
+            background: #ffffff;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 { color: #212529; margin-bottom: 0; }
+        .title { color: #007bff; font-size: 1.2rem; margin-top: 5px; }
+        h3 { border-bottom: 2px solid #e9ecef; padding-bottom: 8px; color: #495057; }
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-item {
+            background: #e7f5ff;
+            color: #1971c2;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .contact-info { color: #6c757d; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <h1>{{ user.name }}</h1>
+        <p class="title">{{ user.title }}</p>
+        <p class="contact-info"> {{ user.email }}</p>
+        
+        <h3>About Me</h3>
+        <p>{{ user.about }}</p>
+
+        <h3>Skills</h3>
+        <div class="skill-list">
+            {% for skill in user.skills %}
+                <div class="skill-item">{{ skill }}</div>
+            {% endfor %}
+        </div>
+
+        <h3>Education</h3>
+        <p>{{ user.education }}</p>
+    </div>
+
+</body>
+</html>
